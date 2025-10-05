@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Skincare | Experience Iridescence</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        /* Custom CSS for the Holographic Effect */
+        @keyframes holographic-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* The main shifting background */
+        .holographic-bg {
+            /* Iridescent color palette */
+            background: linear-gradient(270deg, #a770ff, #e55599, #4ac7d3, #72d46e);
+            background-size: 600% 600%;
+            animation: holographic-shift 15s ease infinite;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #ffffff; /* Default text color is white for contrast */
+        }
+
+        /* Glassmorphism card effect for content containers */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        /* Custom class to simulate the Silver Foil Logo look */
+        .silver-foil-text {
+            background-image: linear-gradient(135deg, #f0f0f0, #e0e0e0, #ffffff, #d0d0d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Styling for the Call-to-Action button to make it pop */
+        .cta-button {
+            background: linear-gradient(90deg, #70d8a0, #4ac7d3, #a770ff);
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            background: linear-gradient(90deg, #a770ff, #4ac7d3, #70d8a0);
+            box-shadow: 0 0 20px rgba(167, 112, 255, 0.7);
+            transform: scale(1.05);
+        }
+
+        /* Product Mockup Styling - White Tube/Jar/Bottle */
+        .product-mockup {
+            width: 100%;
+            padding-top: 100%; /* Creates a square container for the placeholder */
+            position: relative;
+            background-color: #f7f7f7; /* White product body */
+            border: 1px solid #d0d0d0;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .product-mockup:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .product-mockup-inner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #1a1a1a;
+            padding: 1rem;
+        }
+        /* Silver Foil logo overlay */
+        .mockup-logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            /* Applying the silver foil effect specifically here */
+            background-image: linear-gradient(135deg, #e0e0e0, #ffffff, #d0d0d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+        }
+    </style>
+</head>
+<body class="holographic-bg">
+
+    <!-- Main Content Container -->
+    <div class="container mx-auto px-4 py-6 md:py-10">
+
+        <!-- Header/Navigation -->
+        <header class="flex justify-between items-center py-4 px-6 glass-card rounded-full max-w-7xl mx-auto shadow-xl">
+            <!-- Logo -->
+            <div class="text-3xl font-extrabold tracking-tight">
+                <span class="silver-foil-text">VIBE</span>
+                <span class="text-white">SKINCARE</span>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 font-medium">
+                <a href="#shop" class="hover:text-cyan-300 transition duration-300">Shop</a>
+                <a href="#features" class="hover:text-cyan-300 transition duration-300">Science</a>
+                <a href="#analyzer" class="hover:text-cyan-300 transition duration-300">Analyzer</a>
+                <a href="#contact" class="hover:text-cyan-300 transition duration-300">Contact</a>
+            </nav>
+
+            <!-- Cart/Account Icon (Simplified SVG for modern look) -->
+            <div class="hidden md:block">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 hover:text-cyan-300 cursor-pointer">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 12.09a2 2 0 0 0 1.95 1.41h10.42a2 2 0 0 0 1.95-1.41L23 6H6"></path>
+                </svg>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden p-2 rounded-full hover:bg-white/10 transition duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="text-center py-16 md:py-32" id="hero">
+            <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight mb-6">
+                <span class="silver-foil-text">Skin That Glows,</span>
+                <br>
+                <span class="text-cyan-300/90">Vibe That Follows.</span>
+            </h1>
+            <p class="text-xl sm:text-2xl font-light max-w-3xl mx-auto mb-10 text-white/90">
+                Experience the next generation of clean beauty. Iridescent formulas sealed in sleek, minimalist white and silver.
+            </p>
+            <a href="#shop" class="inline-block cta-button text-white font-bold py-3 px-10 rounded-full text-lg uppercase tracking-wider shadow-lg">
+                Shop The Vibe Collection
+            </a>
+        </section>
+
+        <!-- Product Collection Section -->
+        <section class="my-16 md:my-24" id="collection">
+            <h2 class="text-4xl font-bold text-center mb-12">The Core Collection</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Product 1: Serum (Bottle) -->
+                <div class="glass-card rounded-xl p-4 transition duration-500 hover:scale-[1.02]">
+                    <div class="product-mockup rounded-lg mb-4">
+                        <div class="product-mockup-inner rounded-lg" style="border-radius: 50% / 60% 60% 40% 40% / 40% 40% 60% 60%;">
+                            <div class="mockup-logo">Vibe</div>
+                            <p class="font-semibold text-sm">Brightening Serum</p>
+                            <p class="text-xs mt-1">Glow Base</p>
+                        </div>
+                    </div>
+                    <p class="text-lg font-medium text-white/90">Iridescent Serum</p>
+                    <p class="text-cyan-300 font-bold mt-1">$49</p>
+                    <button class="w-full mt-3 text-sm py-2 bg-white text-[#a770ff] rounded-full font-semibold hover:bg-gray-100 transition">Add to Vibe</button>
+                </div>
+
+                <!-- Product 2: Moisturizer (Jar) -->
+                <div class="glass-card rounded-xl p-4 transition duration-500 hover:scale-[1.02]">
+                    <div class="product-mockup rounded-lg mb-4">
+                        <div class="product-mockup-inner rounded-full">
+                            <div class="mockup-logo">Vibe</div>
+                            <p class="font-semibold text-sm">Hydrating Cream</p>
+                            <p class="text-xs mt-1">Deep Moisture</p>
+                        </div>
+                    </div>
+                    <p class="text-lg font-medium text-white/90">Cloud Cream</p>
+                    <p class="text-cyan-300 font-bold mt-1">$55</p>
+                    <button class="w-full mt-3 text-sm py-2 bg-white text-[#e55599] rounded-full font-semibold hover:bg-gray-100 transition">Add to Vibe</button>
+                </div>
+
+                <!-- Product 3: Cleanser (Tube) -->
+                <div class="glass-card rounded-xl p-4 transition duration-500 hover:scale-[1.02]">
+                    <div class="product-mockup rounded-lg mb-4">
+                        <div class="product-mockup-inner rounded-xl" style="transform: rotate(90deg);">
+                            <div class="mockup-logo">Vibe</div>
+                            <p class="font-semibold text-sm">Gentle Cleanser</p>
+                            <p class="text-xs mt-1">Purify</p>
+                        </div>
+                    </div>
+                    <p class="text-lg font-medium text-white/90">Amino Wash</p>
+                    <p class="text-cyan-300 font-bold mt-1">$32</p>
+                    <button class="w-full mt-3 text-sm py-2 bg-white text-[#4ac7d3] rounded-full font-semibold hover:bg-gray-100 transition">Add to Vibe</button>
+                </div>
+
+                <!-- Product 4: Toner (Spray Bottle) -->
+                <div class="glass-card rounded-xl p-4 transition duration-500 hover:scale-[1.02]">
+                    <div class="product-mockup rounded-lg mb-4">
+                        <div class="product-mockup-inner rounded-b-xl">
+                            <div class="mockup-logo">Vibe</div>
+                            <p class="font-semibold text-sm">Refining Toner</p>
+                            <p class="text-xs mt-1">Prep Mist</p>
+                        </div>
+                    </div>
+                    <p class="text-lg font-medium text-white/90">Aura Mist</p>
+                    <p class="text-cyan-300 font-bold mt-1">$38</p>
+                    <button class="w-full mt-3 text-sm py-2 bg-white text-[#72d46e] rounded-full font-semibold hover:bg-gray-100 transition">Add to Vibe</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Spotlight Section -->
+        <section class="my-16 md:my-24 py-12 px-8 glass-card rounded-3xl" id="features">
+            <h2 class="text-4xl font-bold text-center mb-10">Why Choose The Vibe?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <!-- Feature 1: Clean Ingredients -->
+                <div class="p-4 rounded-xl">
+                    <div class="w-16 h-16 mx-auto mb-4 p-3 rounded-full bg-white/20 flex items-center justify-center">
+                         <!-- Clean Ingredient SVG -->
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#70d8a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="M8 7l4 4l4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Clean Formulations</h3>
+                    <p class="text-white/70">Vegan, cruelty-free, and free from parabens and sulfates. Only the purest ingredients to match your glow.</p>
+                </div>
+                
+                <!-- Feature 2: Technology -->
+                <div class="p-4 rounded-xl">
+                    <div class="w-16 h-16 mx-auto mb-4 p-3 rounded-full bg-white/20 flex items-center justify-center">
+                        <!-- Tech SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a770ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Bio-Active Vibe Boost</h3>
+                    <p class="text-white/70">Powered by micro-encapsulation technology for targeted delivery and sustained release throughout the day.</p>
+                </div>
+
+                <!-- Feature 3: Packaging -->
+                <div class="p-4 rounded-xl">
+                    <div class="w-16 h-16 mx-auto mb-4 p-3 rounded-full bg-white/20 flex items-center justify-center">
+                        <!-- Packaging/Recycle SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e55599" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L2 22l1.5-4.5A8.38 8.38 0 0 1 4.7 7.6 8.5 8.5 0 0 1 13.9 2.5a8.38 8.38 0 0 1 3.8.9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Minimalist & Sustainable</h3>
+                    <p class="text-white/70">Sleek, recyclable white packaging with dazzling silver accents that capture the light and reduce waste.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gemini API Feature: Ingredient Analyst -->
+        <section class="my-16 md:my-24 py-12 px-8 glass-card rounded-3xl" id="analyzer">
+            <h2 class="text-4xl font-bold text-center mb-4">✨ The Vibe Ingredient Analyst</h2>
+            <p class="text-center max-w-2xl mx-auto mb-8 text-white/70">Paste the full ingredient list from any product (yours or a competitor's) and get an expert analysis on what each ingredient does for your skin.</p>
+            
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Input Area -->
+                <div class="w-full md:w-1/3">
+                    <textarea id="ingredientInput" rows="10" placeholder="e.g. Aqua, Glycerin, Niacinamide, Squalane, Tocopherol..." class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-[#4ac7d3] resize-none"></textarea>
+                    
+                    <button id="analyzeButton" onclick="analyzeIngredients()" class="cta-button w-full mt-4 text-white font-bold py-3 px-6 rounded-xl text-lg uppercase tracking-wider shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition duration-300">
+                        Analyze Ingredients ✨
+                    </button>
+                    <div id="loadingIndicator" class="mt-4 text-center text-[#70d8a0] hidden">
+                        Analyzing the Vibe... this may take a moment.
+                    </div>
+                </div>
+
+                <!-- Output Area -->
+                <div class="w-full md:w-2/3">
+                    <div id="analysisOutput" class="min-h-[250px] p-4 rounded-lg bg-white/10 border border-white/20 whitespace-pre-wrap overflow-y-auto">
+                        <p class="text-white/60">Your expert analysis will appear here. Paste your ingredients and tap 'Analyze'!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Newsletter/Footer Section -->
+        <footer class="mt-16 pt-10 pb-6 border-t border-white/20" id="contact">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand Info -->
+                <div>
+                    <h3 class="text-xl font-extrabold mb-3">VIBE SKN</h3>
+                    <p class="text-white/70 text-sm">
+                        Experience the science of glow. Modern skincare that elevates your routine.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Quick Links</h3>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Shipping</a></li>
+                        <li><a href="#" class="hover:text-white transition">Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Connect -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Connect</h3>
+                    <ul class="space-y-2 text-white/70 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Instagram</a></li>
+                        <li><a href="#" class="hover:text-white transition">TikTok</a></li>
+                        <!-- Contact Email with mailto link -->
+                        <li><a href="mailto:Vibeskinaustralia@net.com" class="hover:text-white transition">Email: Vibeskinaustralia@net.com</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="md:col-span-1">
+                    <h3 class="text-lg font-semibold mb-3">Get the Vibe Drop</h3>
+                    <p class="text-white/70 text-sm mb-4">Subscribe for exclusive early access and discounts.</p>
+                    <form class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" placeholder="Email Address" required class="flex-grow p-3 rounded-lg border-0 bg-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-cyan-300">
+                        <button type="submit" class="p-3 rounded-lg font-semibold bg-white text-gray-800 hover:bg-gray-200 transition">
+                            Vibe In
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="text-center pt-8 text-sm text-white/50 border-t border-white/10 mt-6">
+                &copy; 2025 Vibe Skincare. All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const API_KEY = "";
+        const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent";
+
+        // Utility function for robust API calls with exponential backoff
+        async function exponentialBackoffFetch(url, options, maxRetries = 5, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) {
+                        return response;
+                    } else if (response.status === 429 || response.status >= 500) {
+                        // Retry on rate limit (429) or server error (5xx)
+                        if (i < maxRetries - 1) {
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            delay *= 2; // Exponential increase
+                        } else {
+                            throw new Error(`API failed after ${maxRetries} retries with status: ${response.status}`);
+                        }
+                    } else {
+                        // Non-retriable error (4xx, other)
+                        const errorBody = await response.json().catch(() => ({ message: 'Unknown error' }));
+                        throw new Error(`API request failed with status ${response.status}: ${errorBody.message || 'Check console for details.'}`);
+                    }
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    // Retry on network error
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function analyzeIngredients() {
+            const inputElement = document.getElementById('ingredientInput');
+            const outputElement = document.getElementById('analysisOutput');
+            const analyzeButton = document.getElementById('analyzeButton');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+
+            const ingredients = inputElement.value.trim();
+            if (!ingredients) {
+                outputElement.innerHTML = '<p class="text-red-400">Please enter an ingredient list to analyze.</p>';
+                return;
+            }
+
+            // Show loading state
+            loadingIndicator.classList.remove('hidden');
+            analyzeButton.disabled = true;
+            outputElement.innerHTML = '<p class="text-white/60">Analyzing the ingredients...</p>';
+
+            const systemPrompt = `You are the Vibe Skincare Expert, a professional and unbiased cosmetic formulator. Analyze the provided list of cosmetic ingredients. For each primary ingredient, provide a clear, concise explanation of its function and skin benefit. Present the results clearly using Markdown, separating the analysis into sections and highlighting key ingredients. Do not mention Vibe Skincare products.`;
+            
+            const userQuery = `Analyze the following ingredient list: ${ingredients}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                // Use Google Search grounding for accurate, up-to-date ingredient data
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            const apiUrlWithKey = `${API_URL}?key=${API_KEY}`;
+
+            try {
+                const response = await exponentialBackoffFetch(apiUrlWithKey, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    let text = candidate.content.parts[0].text;
+                    let sources = [];
+
+                    // Extract grounding sources
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                    
+                    // Format sources for display
+                    let sourceHtml = '';
+                    if (sources.length > 0) {
+                        sourceHtml = '<h3 class="text-lg font-semibold mt-6 mb-2 text-[#4ac7d3]">Sources</h3><ul class="list-disc list-inside text-sm text-white/70 space-y-1">';
+                        // Display only unique titles
+                        const uniqueSources = Array.from(new Map(sources.map(item => [item['title'], item])).values());
+                        uniqueSources.forEach(source => {
+                            sourceHtml += `<li><a href="${source.uri}" target="_blank" class="hover:text-white transition underline">${source.title}</a></li>`;
+                        });
+                        sourceHtml += '</ul>';
+                    }
+
+                    // Simple markdown to HTML conversion (basic line breaks for list readability)
+                    const formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                                              .replace(/\n\n/g, '<br><br>') // Convert double line breaks to paragraph breaks
+                                              .replace(/\n/g, '<br>');      // Convert single line breaks to br tags
+
+
+                    outputElement.innerHTML = `<p>${formattedText}</p>${sourceHtml}`;
+                } else {
+                    outputElement.innerHTML = '<p class="text-red-400">Analysis failed: Could not get a valid response from the expert.</p>';
+                }
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                outputElement.innerHTML = `<p class="text-red-400">Analysis failed: ${error.message || 'Check console for details.'}</p>`;
+            } finally {
+                // Hide loading state and re-enable button
+                loadingIndicator.classList.add('hidden');
+                analyzeButton.disabled = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
